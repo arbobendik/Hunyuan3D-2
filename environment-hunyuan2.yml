@@ -1,0 +1,19 @@
+# Conda environment for Hunyuan3D-2 with CUDA 12.8.
+# Create: conda env create -f environment-hunyuan2.yml
+# Activate: conda activate hunyuan2
+# Then run: ./setup_hunyuan2_env.sh (or follow pip steps in README_HUNYUAN2_ENV.md)
+#
+# cuda-toolkit 12.8 ensures nvcc reports 12.8 when building custom C++/CUDA extensions,
+# matching PyTorch cu128. Without it, system nvcc (e.g. 13.1) can cause build failures.
+
+name: hunyuan2
+channels:
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - ninja
+  - pybind11
+  - cuda-toolkit=12.8

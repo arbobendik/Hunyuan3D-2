@@ -187,7 +187,7 @@ class Hunyuan3DPaintPipeline:
         return new_image
 
     @torch.no_grad()
-    def __call__(self, mesh, image):
+    def __call__(self, mesh, image, skip_uv_wrap=False):
 
         if not isinstance(image, List):
             image = [image]
@@ -199,12 +199,13 @@ class Hunyuan3DPaintPipeline:
             else:
                 image_prompt = image[i]
             images_prompt.append(image_prompt)
-            
+
         images_prompt = [self.recenter_image(image_prompt) for image_prompt in images_prompt]
 
         images_prompt = [self.models['delight_model'](image_prompt) for image_prompt in images_prompt]
 
-        mesh = mesh_uv_wrap(mesh)
+        if not skip_uv_wrap:
+            mesh = mesh_uv_wrap(mesh)
 
         self.render.load_mesh(mesh)
 
