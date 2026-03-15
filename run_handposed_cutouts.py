@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Batch process handposed_groundtruth cutouts with Hunyuan3D-2 mesh and texture generation.
-Saves textured GLB files to outputs/YYYYMMDD_HHMM_hunyuan2/<scene_set>/<scene_name>/<stem>.glb
+Saves textured GLB files to output/YYYYMMDD_HHMM_hunyuan2/<scene_set>/<scene_name>/<stem>.glb
 
 This script is directly comparable to Hunyuan3D-2.1 run_handposed_cutouts, with the only
 differences being: (1) the model (Hunyuan3D-2 vs Hunyuan3D-2.1), and (2) Hunyuan3D-2.1
@@ -15,13 +15,13 @@ import os
 import sys
 from datetime import datetime
 
-OUTPUTS_BASE = "/home/bendik/drz-bb8/topogang/thesis/2025_risedibs/outputs"
+OUTPUT_BASE = "/home/bendik/drz-bb8/topogang/thesis/2025_risedibs/output"
 
 
 def default_output_path():
-    """Return outputs/YYYYMMDD_HHMM_hunyuan2 using current date and time."""
+    """Return output/YYYYMMDD_HHMM_hunyuan2 using current date and time."""
     folder = datetime.now().strftime("%Y%m%d_%H%M_hunyuan2")
-    return os.path.join(OUTPUTS_BASE, folder)
+    return os.path.join(OUTPUT_BASE, folder)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -116,14 +116,14 @@ def main():
     parser.add_argument(
         "--dataset-path",
         type=str,
-        default="/home/bendik/2025_risedibs/datasets/handposed_groundtruth",
+        default="/home/bendik/drz-bb8/topogang/thesis/2025_risedibs/datasets/handposed_groundtruth",
         help="Path to handposed_groundtruth dataset root.",
     )
     parser.add_argument(
         "--output-path",
         type=str,
         default=None,
-        help=f"Base path for output GLB files. Default: {OUTPUTS_BASE}/YYYYMMDD_HHMM_hunyuan2",
+        help=f"Base path for output GLB files. Default: {OUTPUT_BASE}/YYYYMMDD_HHMM_hunyuan2",
     )
     parser.add_argument(
         "--scene-sets",
