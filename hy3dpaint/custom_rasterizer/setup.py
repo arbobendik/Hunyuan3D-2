@@ -12,11 +12,9 @@
 # fine-tuning enabling code and other elements of the foregoing made publicly available
 # by Tencent in accordance with TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
 
+import os
 from setuptools import setup, find_packages
-import torch
-from torch.utils.cpp_extension import BuildExtension, CUDAExtension, CppExtension
-
-# build custom rasterizer
+from torch.utils.cpp_extension import BuildExtension, CUDAExtension
 
 custom_rasterizer_module = CUDAExtension(
     "custom_rasterizer_kernel",

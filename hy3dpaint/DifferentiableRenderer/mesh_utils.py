@@ -14,11 +14,16 @@
 
 import os
 import cv2
-import bpy
 import math
 import numpy as np
+import trimesh
 from io import StringIO
 from typing import Optional, Tuple, Dict, Any
+
+try:
+    import bpy
+except ImportError:
+    bpy = None
 
 
 def _safe_extract_attribute(obj: Any, attr_path: str, default: Any = None) -> Any:
@@ -264,21 +269,25 @@ def convert_obj_to_glb(
     auto_smooth_angle: float = 60,
     merge_vertices: bool = False,
 ) -> bool:
-    """Convert OBJ file to GLB format using Blender."""
+    """Convert OBJ file to GLB format."""
+    if bpy is not None:
+        try:
+            _setup_blender_scene()
+            _clear_scene_objects()
+            bpy.ops.wm.obj_import(filepath=obj_path)
+            _select_mesh_objects()
+            _merge_vertices_if_needed(merge_vertices)
+            _apply_shading(shade_type, auto_smooth_angle)
+            bpy.ops.export_scene.gltf(filepath=glb_path, use_active_scene=True)
+            return True
+        except Exception:
+            return False
+
     try:
-        _setup_blender_scene()
-        _clear_scene_objects()
-
-        # Import OBJ file
-        bpy.ops.wm.obj_import(filepath=obj_path)
-        _select_mesh_objects()
-
-        # Process meshes
-        _merge_vertices_if_needed(merge_vertices)
-        _apply_shading(shade_type, auto_smooth_angle)
-
-        # Export to GLB
-        bpy.ops.export_scene.gltf(filepath=glb_path, use_active_scene=True)
+        mesh_or_scene = trimesh.load(obj_path, force="scene")
+        glb_data = trimesh.exchange.gltf.export_glb(mesh_or_scene)
+        with open(glb_path, "wb") as f:
+            f.write(glb_data)
         return True
     except Exception:
         return False
